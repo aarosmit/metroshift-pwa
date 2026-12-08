@@ -1,0 +1,14 @@
+{
+  "name": "metroflow-pwa",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MetroShift PWA — NIMBY Rails inspired city traffic solver game",
+  "main": "js/app.js",
+  "scripts": {
+    "start": "python -m http.server 4173",
+    "test": "node test/sim.test.js"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Solve real-world city traffic using bikes, buses, trams, light rail, and commuter rail." />
+  <title>MetroShift — Solve City Traffic</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Fullscreen Interactive Map -->
+    <div id="map"></div>
+
+    <!-- Top Compact HUD -->
+    <header class="top-hud">
+      <div class="hud-row hud-row-main">
+        <button id="hud-city-pill" class="hud-pill city-pill" type="button" aria-label="Change City">
+          <span class="city-dot"></span>
+          <span id="hud-city-name">Portland, OR</span>
+          <span class="chev">▾</span>
+        </button>
+
+        <div class="hud-pill cash-pill">
+          <strong id="hud-cash">$2.20M</strong>
+          <span id="hud-net" class="hud-sub pos">+$0/h</span>
+        </div>
+
+        <div class="hud-pill clock-pill">
+          <strong id="hud-clock">07:15</strong>
+          <span id="hud-period" class="hud-sub rush">D1 · Rush</span>
+        </div>
+      </div>
+
+      <div class="hud-row hud-row-sub">
+        <div class="gauge-item">
+          <div class="gauge-head">
+            <span>🚗 Cars</span>
+            <strong id="hud-car-val">100% / ≤45%</strong>
+          </div>
+          <div class="gauge-track"><div id="hud-car-bar" class="gauge-fill"></div></div>
+        </div>
+
+        <div class="gauge-item">
+          <div class="gauge-head">
+            <span>🚦 Traffic</span>
+            <strong id="hud-cong-val">75% / ≤38%</strong>
+          </div>
+          <div class="gauge-track"><div id="hud-cong-bar" class="gauge-fill"></div></div>
+        </div>
+
+        <div class="speed-group" role="group" aria-label="Simulation Speed">
+          <button type="button" data-speed="0" title="Pause">⏸</button>
+          <button type="button" data-speed="1" class="active" title="1x">1×</button>
+          <button type="button" data-speed="2" title="2x">2×</button>
+          <button type="button" data-speed="5" title="5x">5×</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Floating Build Draft Banner -->
+    <div id="build-banner" class="build-banner hidden">
+      <div id="build-banner-info" class="build-banner-info"></div>
+      <div class="build-banner-btns">
+        <button id="btn-build-undo" class="btn-xs" type="button">↶ Undo</button>
+        <button id="btn-build-loop" class="btn-xs" type="button">↻ Loop</button>
+        <button id="btn-build-finish" class="btn-xs primary" type="button">✓ Finish</button>
+        <button id="btn-build-cancel" class="btn-xs danger" type="button">✕</button>
+      </div>
+    </div>
+
+    <!-- Floating Right Map Controls -->
+    <div class="map-fab-stack">
+      <button id="btn-install-pwa" class="map-fab install-fab hidden" type="button" title="Install App">📲</button>
+      <button id="btn-help" class="map-fab" type="button" title="Guide & Settings">?</button>
+      <button id="btn-zoom-in" class="map-fab" type="button" title="Zoom In">+</button>
+      <button id="btn-zoom-out" class="map-fab" type="button" title="Zoom Out">−</button>
+    </div>
+
+    <!-- Toast Messages -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Mode Selector Strip (Visible in Build Mode) -->
+    <div id="mode-strip" class="mode-strip hidden" role="tablist" aria-label="Transit Modes"></div>
+
+    <!-- Slide-up Bottom Sheet -->
+    <section id="bottom-sheet" class="bottom-sheet hidden" aria-modal="true">
+      <div class="sheet-header">
+        <div class="sheet-grip"></div>
+        <h3 id="sheet-title">Panel</h3>
+        <button id="btn-sheet-close" class="sheet-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </section>
+
+    <!-- Bottom Navigation Dock -->
+    <nav class="bottom-dock" aria-label="Game Controls">
+      <button id="nav-inspect" class="dock-btn active" type="button">
+        <span class="dock-icon">🗺️</span>
+        <span>Inspect</span>
+      </button>
+      <button id="nav-build" class="dock-btn" type="button">
+        <span class="dock-icon">🚇</span>
+        <span>Build</span>
+      </button>
+      <button id="nav-lines" class="dock-btn" type="button">
+        <span class="dock-icon">🛤️</span>
+        <span>Lines (<b id="nav-lines-count">0</b>)</span>
+      </button>
+      <button id="nav-stats" class="dock-btn" type="button">
+        <span class="dock-icon">📊</span>
+        <span>Traffic</span>
+      </button>
+      <button id="nav-cities" class="dock-btn" type="button">
+        <span class="dock-icon">🌍</span>
+        <span>Cities</span>
+      </button>
+    </nav>
+
+    <!-- Victory Modal -->
+    <div id="victory-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div id="victory-stars" class="victory-stars">★★★</div>
+        <h2 id="victory-city">City Traffic Solved!</h2>
+        <p id="victory-summary"></p>
+        <div class="modal-actions">
+          <button id="btn-victory-keep" class="btn-sm" type="button">Keep Optimizing</button>
+          <button id="btn-victory-next" class="btn-sm primary" type="button">Next City →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
