@@ -40,7 +40,12 @@ export const CITIES = [
       { id: 'beaverton', name: 'Beaverton', lat: 45.4871, lng: -122.8037, type: 'residential', pop: 112, jobs: 48 },
       { id: 'tigard', name: 'Tigard / Lake Oswego', lat: 45.4312, lng: -122.7715, type: 'residential', pop: 85, jobs: 30 },
       { id: 'sellwood', name: 'Sellwood', lat: 45.4642, lng: -122.6518, type: 'residential', pop: 58, jobs: 18 },
-      { id: 'ohsu', name: 'OHSU / South Waterfront', lat: 45.4988, lng: -122.6855, type: 'university', pop: 24, jobs: 66 }
+      { id: 'ohsu', name: 'OHSU / South Waterfront', lat: 45.4988, lng: -122.6855, type: 'university', pop: 24, jobs: 66 },
+      { id: 'alberta', name: 'Alberta Arts / NE', lat: 45.5589, lng: -122.6485, type: 'residential', pop: 68, jobs: 24 },
+      { id: 'pdx', name: 'PDX Airport / Columbia', lat: 45.5887, lng: -122.5951, type: 'airport', pop: 18, jobs: 74 },
+      { id: 'lents', name: 'Lents / Foster-Powell', lat: 45.4815, lng: -122.5690, type: 'residential', pop: 74, jobs: 22 },
+      { id: 'milwaukie', name: 'Milwaukie / Oak Grove', lat: 45.4465, lng: -122.6390, type: 'residential', pop: 64, jobs: 26 },
+      { id: 'hillsboro', name: 'Hillsboro / Orenco', lat: 45.5229, lng: -122.9150, type: 'hub', pop: 98, jobs: 68 }
     ],
     corridors: [
       {
@@ -125,7 +130,13 @@ export const CITIES = [
       { id: 'sunset', name: 'Sunset District', lat: 37.7535, lng: -122.4945, type: 'residential', pop: 112, jobs: 22 },
       { id: 'daly', name: 'Daly City / Peninsula', lat: 37.7058, lng: -122.4619, type: 'residential', pop: 118, jobs: 34 },
       { id: 'ucsf', name: 'Mission Bay / UCSF', lat: 37.7681, lng: -122.3915, type: 'university', pop: 40, jobs: 88 },
-      { id: 'oakland', name: 'East Bay / Bay Bridge', lat: 37.8120, lng: -122.3050, type: 'hub', pop: 145, jobs: 65 }
+      { id: 'oakland', name: 'East Bay / Bay Bridge', lat: 37.8120, lng: -122.3050, type: 'hub', pop: 145, jobs: 65 },
+      { id: 'northbeach', name: 'North Beach / Chinatown', lat: 37.8040, lng: -122.4120, type: 'core', pop: 58, jobs: 62 },
+      { id: 'haight', name: 'Haight / Cole Valley', lat: 37.7692, lng: -122.4481, type: 'residential', pop: 76, jobs: 28 },
+      { id: 'noe', name: 'Noe Valley / Glen Park', lat: 37.7465, lng: -122.4315, type: 'residential', pop: 72, jobs: 20 },
+      { id: 'bayview', name: 'Bayview / Hunters Point', lat: 37.7305, lng: -122.3910, type: 'residential', pop: 68, jobs: 36 },
+      { id: 'sfsu', name: 'SFSU / Stonestown', lat: 37.7219, lng: -122.4782, type: 'university', pop: 54, jobs: 48 },
+      { id: 'sfo', name: 'SFO Airport / Millbrae', lat: 37.6213, lng: -122.3790, type: 'airport', pop: 32, jobs: 115 }
     ],
     corridors: [
       {
@@ -202,7 +213,13 @@ export const CITIES = [
       { id: 'williamsburg', name: 'Williamsburg', lat: 40.7128, lng: -73.9570, type: 'residential', pop: 112, jobs: 42 },
       { id: 'bk_dt', name: 'Downtown Brooklyn', lat: 40.6928, lng: -73.9860, type: 'hub', pop: 120, jobs: 96 },
       { id: 'parkslope', name: 'Park Slope / South BK', lat: 40.6710, lng: -73.9790, type: 'residential', pop: 115, jobs: 28 },
-      { id: 'jersey', name: 'Hoboken / Jersey City', lat: 40.7350, lng: -74.0380, type: 'hub', pop: 155, jobs: 62 }
+      { id: 'jersey', name: 'Hoboken / Jersey City', lat: 40.7350, lng: -74.0380, type: 'hub', pop: 155, jobs: 62 },
+      { id: 'harlem', name: 'Harlem / Morningside', lat: 40.8116, lng: -73.9465, type: 'residential', pop: 145, jobs: 52 },
+      { id: 'chelsea', name: 'Chelsea / West Village', lat: 40.7420, lng: -74.0018, type: 'core', pop: 78, jobs: 128 },
+      { id: 'eastvillage', name: 'East Village / LES', lat: 40.7265, lng: -73.9815, type: 'residential', pop: 105, jobs: 56 },
+      { id: 'astoria', name: 'Astoria / Ditmars', lat: 40.7720, lng: -73.9175, type: 'residential', pop: 118, jobs: 38 },
+      { id: 'bushwick', name: 'Bushwick / Bed-Stuy', lat: 40.6944, lng: -73.9213, type: 'residential', pop: 148, jobs: 42 },
+      { id: 'jacksonhts', name: 'Jackson Heights / Elmhurst', lat: 40.7466, lng: -73.8913, type: 'hub', pop: 162, jobs: 58 }
     ],
     corridors: [
       {
@@ -288,7 +305,13 @@ export const CITIES = [
       { id: 'odaiba', name: 'Odaiba / Toyosu', lat: 35.6290, lng: 139.7790, type: 'residential', pop: 88, jobs: 72 },
       { id: 'kichijoji', name: 'West Tokyo / Nakano-Suginami', lat: 35.7040, lng: 139.6350, type: 'residential', pop: 185, jobs: 48 },
       { id: 'setagaya', name: 'Setagaya South', lat: 35.6350, lng: 139.6520, type: 'residential', pop: 175, jobs: 38 },
-      { id: 'adachi', name: 'Kita-Senju / Northeast', lat: 35.7495, lng: 139.8050, type: 'residential', pop: 165, jobs: 42 }
+      { id: 'adachi', name: 'Kita-Senju / Northeast', lat: 35.7495, lng: 139.8050, type: 'residential', pop: 165, jobs: 42 },
+      { id: 'roppongi', name: 'Roppongi / Minato', lat: 35.6628, lng: 139.7314, type: 'core', pop: 58, jobs: 175 },
+      { id: 'ginza', name: 'Ginza / Shimbashi', lat: 35.6655, lng: 139.7585, type: 'core', pop: 42, jobs: 195 },
+      { id: 'bunkyo', name: 'Hongo / Todai (Bunkyo)', lat: 35.7130, lng: 139.7540, type: 'university', pop: 85, jobs: 110 },
+      { id: 'asakusa', name: 'Asakusa / Oshiage', lat: 35.7118, lng: 139.8055, type: 'residential', pop: 125, jobs: 68 },
+      { id: 'meguro', name: 'Meguro / Ebisu', lat: 35.6415, lng: 139.7155, type: 'residential', pop: 118, jobs: 82 },
+      { id: 'haneda', name: 'Haneda / Kamata', lat: 35.5610, lng: 139.7480, type: 'airport', pop: 92, jobs: 145 }
     ],
     corridors: [
       {
@@ -369,7 +392,13 @@ export const CITIES = [
       { id: 'lax', name: 'LAX / El Segundo', lat: 33.9416, lng: -118.4085, type: 'airport', pop: 54, jobs: 148 },
       { id: 'pasadena', name: 'Pasadena', lat: 34.1478, lng: -118.1445, type: 'residential', pop: 145, jobs: 76 },
       { id: 'burbank', name: 'Burbank / North Hollywood', lat: 34.1680, lng: -118.3520, type: 'residential', pop: 152, jobs: 72 },
-      { id: 'inglewood', name: 'Inglewood / South LA', lat: 33.9617, lng: -118.3531, type: 'residential', pop: 165, jobs: 48 }
+      { id: 'inglewood', name: 'Inglewood / South LA', lat: 33.9617, lng: -118.3531, type: 'residential', pop: 165, jobs: 48 },
+      { id: 'silverlake', name: 'Silver Lake / Echo Park', lat: 34.0869, lng: -118.2702, type: 'residential', pop: 96, jobs: 44 },
+      { id: 'beverlyhills', name: 'Beverly Hills / Century City', lat: 34.0650, lng: -118.4050, type: 'hub', pop: 78, jobs: 138 },
+      { id: 'usc', name: 'USC / Exposition Park', lat: 34.0224, lng: -118.2851, type: 'university', pop: 88, jobs: 108 },
+      { id: 'venice', name: 'Venice / Marina del Rey', lat: 33.9850, lng: -118.4695, type: 'residential', pop: 92, jobs: 52 },
+      { id: 'glendale', name: 'Glendale / Eagle Rock', lat: 34.1425, lng: -118.2551, type: 'residential', pop: 132, jobs: 74 },
+      { id: 'eastla', name: 'East LA / Boyle Heights', lat: 34.0239, lng: -118.1720, type: 'residential', pop: 148, jobs: 54 }
     ],
     corridors: [
       {
